@@ -1,316 +1,411 @@
 /* -------------------------------------------------------------
-   Starlite Prime Equipment - Interactive Logic Engine
+   Starlite Prime Equipment Ltd - Business Logic & Interactivity
 ------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
+    
     // ---------------------------------------------------------
-    // 1. Particle Starfield Background
+    // 1. Sticky Navigation & Scroll Spy
     // ---------------------------------------------------------
-    const canvas = document.getElementById('starfield');
-    const ctx = canvas.getContext('2d');
+    const header = document.getElementById('site-header');
+    const navLinks = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('section');
     
-    let stars = [];
-    let confetti = [];
-    const maxStars = 100;
-    
-    // Set and resize canvas dimensions
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        initStars();
-    }
-    
-    // Initialize stars with randomized positions and attributes
-    function initStars() {
-        stars = [];
-        for (let i = 0; i < maxStars; i++) {
-            stars.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 1.5,
-                // Gentle drifting motion
-                vx: (Math.random() - 0.5) * 0.05,
-                vy: (Math.random() - 0.5) * 0.05,
-                alpha: Math.random(),
-                twinkleSpeed: 0.005 + Math.random() * 0.015,
-                twinkleDirection: Math.random() > 0.5 ? 1 : -1
-            });
+    window.addEventListener('scroll', () => {
+        // Sticky Header scroll styling
+        if (window.scrollY > 50) {
+            header.classList.add('navbar-scrolled');
+        } else {
+            header.classList.remove('navbar-scrolled');
         }
-    }
-    
-    // Canvas animation loop
-    function animate() {
-        // Clear background with a subtle alpha trace for motion blur
-        ctx.fillStyle = 'rgba(13, 20, 35, 0.4)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
         
-        // Draw and update stars
-        for (let i = 0; i < stars.length; i++) {
-            let s = stars[i];
-            
-            // Adjust alpha for twinkling
-            s.alpha += s.twinkleSpeed * s.twinkleDirection;
-            if (s.alpha >= 1) {
-                s.alpha = 1;
-                s.twinkleDirection = -1;
-            } else if (s.alpha <= 0.1) {
-                s.alpha = 0.1;
-                s.twinkleDirection = 1;
+        // Scroll Spy: Highlight active section in nav
+        let currentSectionId = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120; // offset header height
+            const sectionHeight = section.offsetHeight;
+            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                currentSectionId = section.getAttribute('id');
             }
-            
-            // Drifting
-            s.x += s.vx;
-            s.y += s.vy;
-            
-            // Screen wrap-around
-            if (s.x < 0) s.x = canvas.width;
-            if (s.x > canvas.width) s.x = 0;
-            if (s.y < 0) s.y = canvas.height;
-            if (s.y > canvas.height) s.y = 0;
-            
-            // Render star
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-            ctx.shadowBlur = s.radius * 4;
-            ctx.shadowColor = '#ffffff';
-            ctx.fill();
-        }
-        ctx.shadowBlur = 0; // reset shadow
+        });
         
-        // Render & update Confetti (if any exists)
-        if (confetti.length > 0) {
-            for (let i = confetti.length - 1; i >= 0; i--) {
-                let p = confetti[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += p.gravity;
-                p.rotation += p.rotationSpeed;
-                p.life -= 1;
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSectionId}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // ---------------------------------------------------------
+    // 2. Mobile Navigation Drawer
+    // ---------------------------------------------------------
+    const menuToggle = document.getElementById('menu-toggle-btn');
+    const navMenu = document.getElementById('nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('drawer-active');
+        // Toggle mobile menu icon shapes
+        menuToggle.classList.toggle('toggle-close');
+    });
+    
+    // Close drawer when link clicked
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('drawer-active');
+            menuToggle.classList.remove('toggle-close');
+        });
+    });
+
+
+    // ---------------------------------------------------------
+    // 3. Equipment Catalog Filtering
+    // ---------------------------------------------------------
+    const filterBtns = document.querySelectorAll('.filter-tab-btn');
+    const fleetCards = document.querySelectorAll('.fleet-card');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active state
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const category = btn.getAttribute('data-category');
+            
+            // Show/Hide cards with a fade effect
+            fleetCards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
                 
-                if (p.life <= 0) {
-                    confetti.splice(i, 1);
-                    continue;
+                if (category === 'all' || category === cardCat) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
                 }
-                
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rotation);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
-                ctx.restore();
-            }
+            });
+        });
+    });
+
+
+    // ---------------------------------------------------------
+    // 4. Interactive Cost Calculator
+    // ---------------------------------------------------------
+    const calcSelect = document.getElementById('calc-equipment-select');
+    const daysSlider = document.getElementById('calc-days-slider');
+    const daysDisplay = document.getElementById('days-display-val');
+    const logisticsCheck = document.getElementById('calc-logistics-check');
+    
+    // Output Elements
+    const outBase = document.getElementById('val-base-estimate');
+    const outLogistics = document.getElementById('val-logistics-estimate');
+    const outDiscountPercent = document.getElementById('val-discount-percentage');
+    const outDiscountAmount = document.getElementById('val-discount-amount');
+    const outTotal = document.getElementById('val-total-estimate');
+    
+    const nairaFormatter = new Intl.NumberFormat('en-NG', {
+        style: 'currency',
+        currency: 'NGN',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    });
+
+    function calculateCost() {
+        const dailyRate = parseInt(calcSelect.value);
+        const days = parseInt(daysSlider.value);
+        const includeLogistics = logisticsCheck.checked;
+        
+        // Update days counter badge
+        daysDisplay.textContent = days === 1 ? '1 Day' : `${days} Days`;
+        
+        // Base Cost
+        const baseCost = dailyRate * days;
+        
+        // Logistics flat rate: ₦120,000 per mobilization
+        const logisticsCost = includeLogistics ? 120000 : 0;
+        
+        // Volume Discount Percent
+        let discountPercent = 0;
+        if (days >= 30) {
+            discountPercent = 12; // 12% off for long term (monthly+)
+        } else if (days >= 10) {
+            discountPercent = 5;  // 5% off for medium term (10-29 days)
         }
         
-        requestAnimationFrame(animate);
+        // Calculate Discount
+        const discountAmount = Math.round(baseCost * (discountPercent / 100));
+        
+        // Total Estimated Cost
+        const totalCost = baseCost + logisticsCost - discountAmount;
+        
+        // Render Output values formatted as Naira ₦
+        outBase.textContent = nairaFormatter.format(baseCost);
+        outLogistics.textContent = nairaFormatter.format(logisticsCost);
+        outDiscountPercent.textContent = `${discountPercent}%`;
+        outDiscountAmount.textContent = discountPercent > 0 ? `-${nairaFormatter.format(discountAmount)}` : '₦0';
+        outTotal.textContent = nairaFormatter.format(totalCost);
     }
     
-    // Burst of colorful confetti centered around a coordinates
-    function triggerConfettiBurst(x, y) {
+    // Calculate on interactions
+    calcSelect.addEventListener('change', calculateCost);
+    daysSlider.addEventListener('input', calculateCost);
+    logisticsCheck.addEventListener('change', calculateCost);
+    
+    // Initial run
+    calculateCost();
+
+    // Link "Estimate Rent" CTA buttons on fleet cards directly to calculator
+    const selectCalcBtns = document.querySelectorAll('.select-calc-btn');
+    selectCalcBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const rate = btn.getAttribute('data-rate');
+            
+            // Set select option matching rate
+            calcSelect.value = rate;
+            
+            // Re-run calculations
+            calculateCost();
+            
+            // Scroll to calculator
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+
+    // ---------------------------------------------------------
+    // 5. Quote Request Form Binding
+    // ---------------------------------------------------------
+    const calcInvoiceCta = document.getElementById('calc-invoice-cta');
+    const quoteServiceSelect = document.getElementById('quote-service');
+    const quoteMessageArea = document.getElementById('quote-message');
+    const quoteNameInput = document.getElementById('quote-name');
+    
+    calcInvoiceCta.addEventListener('click', () => {
+        // Find selected item text
+        const selectedOption = calcSelect.options[calcSelect.selectedIndex];
+        const machineName = selectedOption.getAttribute('data-fullname') || selectedOption.text.split(' — ')[0];
+        const days = daysSlider.value;
+        const totalCostText = outTotal.textContent;
+        const includeLogistics = logisticsCheck.checked ? 'Yes' : 'No';
+        
+        // Auto-select "Heavy Equipment Rentals"
+        quoteServiceSelect.value = 'rentals';
+        
+        // Generate prefilled summary message
+        quoteMessageArea.value = `Requesting official quote for:\n- Equipment: ${machineName}\n- Duration: ${days} days\n- Logistics Transport: ${includeLogistics}\n- Indicative Budget: ${totalCostText}\n\nPlease prepare a formal invoice proposal with Lagos transport clearance.`;
+        
+        // Scroll to form
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        
+        // Focus the name field with small delay to allow scroll completion
+        setTimeout(() => {
+            quoteNameInput.focus();
+        }, 800);
+    });
+
+
+    // ---------------------------------------------------------
+    // 6. Confetti Success Animation Engine
+    // ---------------------------------------------------------
+    const confettiCanvas = document.getElementById('calculator-confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let isConfettiActive = false;
+    
+    function resizeConfettiCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+    }
+    
+    window.addEventListener('resize', resizeConfettiCanvas);
+    
+    function createConfettiBurst(x, y) {
+        confettiCanvas.classList.remove('hidden-canvas');
+        isConfettiActive = true;
+        resizeConfettiCanvas();
+        
         const colors = [
-            '#0063e5', // Brand Blue
+            '#0063e5', // Starlite Blue
             '#1e5cff', // Bright Blue
-            '#b0b8c3', // Silver/Grey
-            '#ffffff', // White
-            '#2ed573', // Success Green
-            '#ffd32a'  // Gold Accent
+            '#94a3b8', // Silver
+            '#f1f5f9', // Light Grey
+            '#2ed573', // Light Green
+            '#ffbe0b'  // Yellow Accent
         ];
         
-        for (let i = 0; i < 80; i++) {
+        for (let i = 0; i < 100; i++) {
             const angle = Math.random() * Math.PI * 2;
-            const velocity = 3 + Math.random() * 8;
-            confetti.push({
+            const speed = 4 + Math.random() * 8;
+            confettiParticles.push({
                 x: x,
                 y: y,
                 width: 6 + Math.random() * 6,
                 height: 10 + Math.random() * 8,
                 color: colors[Math.floor(Math.random() * colors.length)],
-                vx: Math.cos(angle) * velocity,
-                vy: Math.sin(angle) * velocity - 2, // lift bias
-                gravity: 0.15,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 3, // upward bias
+                gravity: 0.2,
                 rotation: Math.random() * Math.PI * 2,
-                rotationSpeed: (Math.random() - 0.5) * 0.2,
-                life: 60 + Math.random() * 60
+                rotationSpeed: (Math.random() - 0.5) * 0.25,
+                life: 90 + Math.random() * 60
             });
         }
+        
+        if (confettiParticles.length > 0) {
+            runConfettiLoop();
+        }
     }
     
-    // Set up canvas and start animation loop
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animate();
-
-
-    // ---------------------------------------------------------
-    // 2. Countdown Timer Logic
-    // ---------------------------------------------------------
-    // Set target date to exactly 45 days in the future
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 45);
-    targetDate.setHours(0, 0, 0, 0);
-
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
-    
-    function updateCountdown() {
-        const now = new Date().getTime();
-        const difference = targetDate.getTime() - now;
+    function runConfettiLoop() {
+        if (!isConfettiActive) return;
         
-        if (difference <= 0) {
-            // Launch date reached
-            clearInterval(countdownInterval);
-            document.getElementById('countdown').innerHTML = `<div class="launch-announced">Launch Day is Here!</div>`;
-            return;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+            let p = confettiParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.rotation += p.rotationSpeed;
+            p.life -= 1;
+            
+            if (p.life <= 0) {
+                confettiParticles.splice(i, 1);
+                continue;
+            }
+            
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
+            ctx.restore();
         }
         
-        // Calculate units
-        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((difference % (1000 * 60)) / 1000);
-        
-        // Format as double digit strings
-        daysEl.textContent = String(d).padStart(2, '0');
-        hoursEl.textContent = String(h).padStart(2, '0');
-        minutesEl.textContent = String(m).padStart(2, '0');
-        secondsEl.textContent = String(s).padStart(2, '0');
+        if (confettiParticles.length > 0) {
+            requestAnimationFrame(runConfettiLoop);
+        } else {
+            isConfettiActive = false;
+            confettiCanvas.classList.add('hidden-canvas');
+        }
     }
-    
-    // Run update right away, then interval every 1 second
-    updateCountdown();
-    const countdownInterval = setInterval(updateCountdown, 1000);
 
 
     // ---------------------------------------------------------
-    // 3. Form Validation & Submissions
+    // 7. Form Submission & Validation
     // ---------------------------------------------------------
+    const quoteForm = document.getElementById('quote-request-form');
+    const quoteSubmitBtn = document.getElementById('quote-submit-btn');
+    const quoteSuccess = document.getElementById('quote-success-modal');
+    const successEmailSpan = document.getElementById('success-email');
+    const resetBtn = document.getElementById('reset-quote-form-btn');
     
-    // Helper to validate email addresses format
     function isValidEmail(email) {
         const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return regex.test(email);
     }
     
-    // Helper to add vibration/shake feedback for invalid fields
-    function animateErrorShake(element) {
-        element.classList.add('error-shake');
-        element.style.borderColor = '#ff4757';
+    function triggerErrorShake(inputEl) {
+        inputEl.classList.add('shake-error');
+        inputEl.style.borderBottomColor = '#ff4757';
         setTimeout(() => {
-            element.classList.remove('error-shake');
-            element.style.borderColor = '';
+            inputEl.classList.remove('shake-error');
+            inputEl.style.borderBottomColor = '';
         }, 600);
     }
-
-    // Newsletter Form Submission Handling
-    const newsletterForm = document.getElementById('newsletter-form');
-    const emailInput = document.getElementById('subscriber-email');
-    const subscribeBtn = document.getElementById('subscribe-btn');
-    const successFeedback = document.getElementById('newsletter-success');
-    const successEmailDisplay = document.getElementById('success-email-display');
     
-    newsletterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        const emailVal = emailInput.value.trim();
-        
-        if (!isValidEmail(emailVal)) {
-            animateErrorShake(emailInput);
-            return;
-        }
-        
-        // Show submitting state
-        subscribeBtn.classList.add('btn-submitting');
-        
-        // Mock API call delay
-        setTimeout(() => {
-            subscribeBtn.classList.remove('btn-submitting');
-            
-            // Animate transition to success
-            newsletterForm.style.opacity = '0';
-            setTimeout(() => {
-                newsletterForm.classList.add('hidden');
-                successEmailDisplay.textContent = emailVal;
-                successFeedback.classList.remove('hidden');
-                
-                // Trigger celebratory confetti in the center of viewport
-                triggerConfettiBurst(window.innerWidth / 2, window.innerHeight / 2);
-            }, 300);
-            
-        }, 1200);
-    });
-
-    // Contact Form Submission Handling
-    const contactForm = document.getElementById('contact-form');
-    const contactName = document.getElementById('contact-name');
-    const contactEmail = document.getElementById('contact-email');
-    const contactMessage = document.getElementById('contact-message');
-    const contactBtn = document.getElementById('contact-btn');
-    const contactSuccess = document.getElementById('contact-success');
-    
-    contactForm.addEventListener('submit', (e) => {
+    quoteForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
         let hasErrors = false;
+        const nameInput = document.getElementById('quote-name');
+        const emailInput = document.getElementById('quote-email');
+        const phoneInput = document.getElementById('quote-phone');
+        const messageArea = document.getElementById('quote-message');
         
-        if (contactName.value.trim() === '') {
-            animateErrorShake(contactName);
+        if (nameInput.value.trim() === '') {
+            triggerErrorShake(nameInput);
             hasErrors = true;
         }
         
-        if (!isValidEmail(contactEmail.value.trim())) {
-            animateErrorShake(contactEmail);
+        if (!isValidEmail(emailInput.value.trim())) {
+            triggerErrorShake(emailInput);
             hasErrors = true;
         }
         
-        if (contactMessage.value.trim() === '') {
-            animateErrorShake(contactMessage);
+        if (phoneInput.value.trim() === '') {
+            triggerErrorShake(phoneInput);
+            hasErrors = true;
+        }
+        
+        if (messageArea.value.trim() === '') {
+            triggerErrorShake(messageArea);
             hasErrors = true;
         }
         
         if (hasErrors) return;
         
         // Show submitting state
-        contactBtn.classList.add('btn-submitting');
+        quoteSubmitBtn.classList.add('btn-submitting');
+        quoteSubmitBtn.disabled = true;
         
-        // Mock API call delay
+        // Mock API call to simulate Ajah backend dispatch
         setTimeout(() => {
-            contactBtn.classList.remove('btn-submitting');
+            quoteSubmitBtn.classList.remove('btn-submitting');
+            quoteSubmitBtn.disabled = false;
             
-            // Animate transition to success
-            contactForm.style.opacity = '0';
+            // Transition form out
+            quoteForm.style.opacity = '0';
             setTimeout(() => {
-                contactForm.classList.add('hidden');
-                contactSuccess.classList.remove('hidden');
+                quoteForm.classList.add('hidden');
+                successEmailSpan.textContent = emailInput.value.trim();
+                quoteSuccess.classList.remove('hidden');
                 
-                // Trigger localized confetti burst on the submit coordinates
-                const rect = contactBtn.getBoundingClientRect();
-                triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                // Trigger celebratory confetti burst from bottom center
+                createConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.85);
             }, 300);
             
-        }, 1200);
+        }, 1500);
+    });
+
+    // Reset Form button action
+    resetBtn.addEventListener('click', () => {
+        quoteSuccess.classList.add('hidden');
+        quoteForm.classList.remove('hidden');
+        quoteForm.reset();
+        quoteForm.style.opacity = '1';
+        quoteMessageArea.value = '';
     });
 });
 
-// CSS injected rule for the input shaking feedback
-const styleSheet = document.createElement("style");
-styleSheet.innerText = `
+// Inject shake animation for input errors & mobile icon drawer styles
+const customStyle = document.createElement("style");
+customStyle.innerText = `
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
     20%, 60% { transform: translateX(-8px); }
     40%, 80% { transform: translateX(8px); }
 }
-.error-shake {
+.shake-error {
     animation: shake 0.3s ease;
 }
-.launch-announced {
-    font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary);
-    text-shadow: 0 0 15px var(--primary-glow);
-    padding: 1rem 2rem;
+
+/* Mobile Icon close conversion */
+.mobile-nav-toggle.toggle-close .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.mobile-nav-toggle.toggle-close .bar:nth-child(2) {
+    opacity: 0;
+}
+.mobile-nav-toggle.toggle-close .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 `;
-document.head.appendChild(styleSheet);
+document.head.appendChild(customStyle);

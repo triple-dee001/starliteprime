@@ -1,304 +1,759 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Starlite Prime Equipment | Delivering Efficiency At Its Prime</title>
-    <meta name="description"
-        content="Starlite Prime Equipment is coming soon. Delivering efficiency at its prime with top-tier industrial, commercial, and technical equipment solutions. Sign up for updates.">
-    <meta name="keywords"
-        content="Starlite Prime Equipment, industrial machinery, business equipment, prime tools, technical solutions">
-
+    <title>Starlite Prime Equipment Ltd | Heavy Equipment Rentals, Sales &amp; Project Solutions</title>
+    <meta name="description" content="Starlite Prime Equipment Ltd is Nigeria's trusted heavy machinery partner based in Lagos. Specializing in Caterpillar sales, long &amp; short term rentals, transportation, maintenance, and project solutions.">
+    <meta name="keywords" content="Starlite Prime Equipment, Heavy Equipment Rentals Lagos, Caterpillar sales Nigeria, Caterpillar rental, Bulldozer rental Ajah, Excavator hire, Grader rental Lagos, equipment deployment, Caterpillar parts Nigeria, construction equipment leasing">
+    
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Starlite Prime Equipment | Coming Soon">
-    <meta property="og:description"
-        content="Delivering efficiency at its prime. Stay tuned for our new catalog and platform launch.">
+    <meta property="og:title" content="Starlite Prime Equipment Ltd | Heavy Equipment rentals &amp; sales">
+    <meta property="og:description" content="Delivering Efficiency at its prime. Explore our caterpillar sales, rental fleet, maintenance, and project solutions.">
     <meta property="og:image" content="./WhatsApp_Image_2026-07-03_at_12.46.29_AM-removebg-preview.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Starlite Prime Equipment | Coming Soon">
-    <meta property="twitter:description"
-        content="Delivering efficiency at its prime. Stay tuned for our new catalog and platform launch.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <!-- CSS Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- Canvas for Particle Background -->
-    <canvas id="starfield"></canvas>
 
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="site-header">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="./WhatsApp_Image_2026-07-03_at_12.46.29_AM-removebg-preview.png" alt="Starlite Prime Logo" class="nav-brand-logo">
+                <span class="nav-logo-text">Starlite Prime</span>
+            </a>
+            
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" id="menu-toggle-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <nav class="nav-menu" id="nav-links">
+                <a href="#home" class="nav-item active">Home</a>
+                <a href="#about" class="nav-item">About Us</a>
+                <a href="#services" class="nav-item">Services</a>
+                <a href="#catalog" class="nav-item">Equipment &amp; Prices</a>
+                <a href="#calculator" class="nav-item">Cost Estimator</a>
+                <a href="#contact" class="nav-item nav-cta-btn">Request a Quote</a>
+            </nav>
+        </div>
+    </header>
 
-    <!-- Main Container -->
-    <div class="app-container">
-
-        <!-- Header / Logo Area -->
-        <header class="app-header">
-            <div class="logo-container animate-fade-in">
-                <img src="./WhatsApp_Image_2026-07-03_at_12.46.29_AM-removebg-preview.png"
-                    alt="Starlite Prime Equipment Logo" class="brand-logo" id="brand-logo-img">
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge-container">
+                    <span class="hero-badge">STABLE. POWERFUL. RELIABLE.</span>
+                </div>
+                <h1 class="hero-main-title">Delivering Efficiency <br><span class="highlight-text">at its Prime</span></h1>
+                <p class="hero-description">Starlite Prime Equipment Ltd supplies heavy-duty earthmoving machinery, Caterpillar units, and robust technical solutions for large-scale engineering, construction, and infrastructure projects across Nigeria.</p>
+                <div class="hero-actions">
+                    <a href="#catalog" class="btn btn-primary">Explore Equipment Fleet</a>
+                    <a href="#contact" class="btn btn-secondary">Direct Inquiry</a>
+                </div>
             </div>
-            <p class="tagline animate-fade-in-delayed">...Delivering Efficiency At It's Prime</p>
-        </header>
-
-        <!-- Main Content -->
-        <main class="app-main">
-            <!-- Hero / Coming Soon Counter -->
-            <section class="hero-section card animate-slide-up" aria-labelledby="coming-soon-heading">
-                <div class="card-badge">LAUNCHING SOON</div>
-                <h1 id="coming-soon-heading" class="hero-title">Our New Platform is Under Construction</h1>
-                <p class="hero-subtitle">We are crafting a premium space to showcase our high-efficiency equipment,
-                    pricing lists, and full service inventory.</p>
-
-                <!-- Countdown Timer -->
-                <div class="countdown-container" id="countdown">
-                    <div class="time-block">
-                        <span class="time-value" id="days">00</span>
-                        <span class="time-label">Days</span>
-                    </div>
-                    <div class="time-block">
-                        <span class="time-value" id="hours">00</span>
-                        <span class="time-label">Hours</span>
-                    </div>
-                    <div class="time-block">
-                        <span class="time-value" id="minutes">00</span>
-                        <span class="time-label">Minutes</span>
-                    </div>
-                    <div class="time-block">
-                        <span class="time-value" id="seconds">00</span>
-                        <span class="time-label">Seconds</span>
+            
+            <div class="hero-card-display">
+                <!-- Mechanical/Technical graphic styling representing heavy equipment -->
+                <div class="tech-graphic">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="rotating-gear">
+                        <path fill="#0063e5" opacity="0.08" d="M43,-75.7C55.6,-68.8,65.7,-57.4,72.6,-44.2C79.4,-31.1,83.1,-15.5,83.5,0.2C83.9,16,81,31.9,74.1,45.2C67.3,58.4,56.5,69,43.4,75.4C30.4,81.8,15.2,84,0.1,83.8C-15,83.7,-29.9,81.1,-43,74.7C-56,68.2,-67.2,57.8,-74.6,44.9C-82,31.9,-85.7,16,-86,0C-86.3,-16,-83.3,-31.9,-75.7,-44.7C-68.2,-57.5,-56.1,-67.2,-42.9,-73.7C-29.6,-80.1,-14.8,-83.4,0.3,-84C15.4,-84.6,30.4,-82.6,43,-75.7Z" transform="translate(100 100)" />
+                    </svg>
+                    <div class="graphic-card">
+                        <div class="card-icon-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>OPERATIONAL HOURS</span>
+                        </div>
+                        <div class="card-large-stat">24 / 7</div>
+                        <p>On-site operator support and preventative field maintenance</p>
                     </div>
                 </div>
-            </section>
+            </div>
+        </div>
+        
+        <!-- Trust/Stats bar -->
+        <div class="stats-bar">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Caterpillar Fleet Reliability</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">₦0</span>
+                    <span class="stat-label">Hidden Logistics Surcharges</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">RC</span>
+                    <span class="stat-label">CAC Registered &amp; Licensed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24hr</span>
+                    <span class="stat-label">Lagos Deployment Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <!-- Company Overview (Vision & Mission) -->
-            <section class="overview-section card animate-slide-up-2" aria-labelledby="overview-heading">
-                <h2 id="overview-heading" class="section-title">Company Overview</h2>
-                <div class="overview-grid">
-                    <div class="overview-item">
-                        <div class="icon-wrapper">
-                            <!-- Vision Eye Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" class="svg-icon">
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="about-grid">
+                
+                <div class="about-text-content">
+                    <span class="section-pretitle">ABOUT THE COMPANY</span>
+                    <h2 class="section-main-title">Pioneering Industrial Efficiency &amp; Equipment Solutions</h2>
+                    <p class="about-paragraph-lead">Starlite Prime Equipment Ltd is a premier heavy machinery leasing, sales, and operations enterprise based in Palavar Yard, Berger, Ajah, Lagos. We bridge the critical gap in the infrastructure and construction sector by delivering reliable, high-performance earthmoving equipment.</p>
+                    <p class="about-paragraph-body">With a specialized fleet of Caterpillar bulldozers, track excavators, graders, and loaders, we serve contractors, civil engineering firms, and project developers nationwide. Whether you require a single day's hire for a site grading task or a full fleet deployment for multi-year infrastructure development, Starlite Prime guarantees equipment that operates at peak capability.</p>
+                    
+                    <div class="about-highlight-box">
+                        <div class="highlight-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div class="highlight-text-details">
+                            <h4>Certified Machine Quality</h4>
+                            <p>All Starlite machinery undergoes extensive pre-delivery inspections to ensure maximum runtime, eliminating costly delays on your construction site.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-panels">
+                    <!-- Vision, Mission and values cards -->
+                    <div class="overview-item-card">
+                        <div class="panel-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                 <circle cx="12" cy="12" r="3"></circle>
                             </svg>
                         </div>
                         <h3>Our Vision</h3>
-                        <p>To be the premier global supplier of high-efficiency industrial and commercial equipment,
-                            setting benchmarks for operational excellence, reliability, and innovative engineering.</p>
+                        <p>To be recognized as Nigeria’s most reliable heavy machinery provider, known for operational transparency, swift logistics, and top-tier equipment maintenance.</p>
                     </div>
-                    <div class="overview-item">
-                        <div class="icon-wrapper">
-                            <!-- Mission Target/Bullseye Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" class="svg-icon">
+
+                    <div class="overview-item-card">
+                        <div class="panel-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <circle cx="12" cy="12" r="6"></circle>
                                 <circle cx="12" cy="12" r="2"></circle>
                             </svg>
                         </div>
                         <h3>Our Mission</h3>
-                        <p>To empower businesses by supplying state-of-the-art machinery and comprehensive technical
-                            services, enabling unmatched efficiency and sustainable growth.</p>
+                        <p>To empower civil contractors, builders, and developers by delivering pristine equipment, professional logistics, and round-the-clock technical support that guarantees project completion on schedule.</p>
                     </div>
-                </div>
-            </section>
 
-            <!-- Services Listing Teaser -->
-            <section class="services-section card animate-slide-up-3" aria-labelledby="services-heading">
-                <h2 id="services-heading" class="section-title">Core Offerings &amp; Services</h2>
-                <p class="section-subtitle">A preview of the equipment classes and expert services we specialize in.</p>
-
-                <div class="services-grid">
-                    <!-- Service 1 -->
-                    <div class="service-card">
-                        <div class="service-icon-container">
-                            <!-- Gear / Industrial Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" class="svg-icon">
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <path
-                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
-                                </path>
+                    <div class="overview-item-card">
+                        <div class="panel-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                             </svg>
                         </div>
-                        <h3>Industrial Machinery</h3>
-                        <p>High-capacity machinery, fabrication tools, and precision mechanical systems built for
-                            heavy-duty industrial environments.</p>
-                        <span class="service-badge">Heavy Equipment</span>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card">
-                        <div class="service-icon-container">
-                            <!-- Shield / Quality / Prime Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" class="svg-icon">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
-                        </div>
-                        <h3>Prime Commercial Assets</h3>
-                        <p>Advanced diagnostic units, power generators, HVAC arrays, and logistics assets designed to
-                            deliver maximum output.</p>
-                        <span class="service-badge">Commercial Tech</span>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card">
-                        <div class="service-icon-container">
-                            <!-- Tools / Support Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" class="svg-icon">
-                                <path
-                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3>Maintenance &amp; Support</h3>
-                        <p>Round-the-clock preventative servicing, hardware calibration, genuine parts replacement, and
-                            technical operations support.</p>
-                        <span class="service-badge">24/7 Coverage</span>
+                        <h3>Our Core Values</h3>
+                        <p><strong>Reliability</strong> (uptime first), <strong>Integrity</strong> (transparent pricing, zero hidden charges), <strong>Safety</strong> (vetted operators), and <strong>Operational Excellence</strong> in machine deployment.</p>
                     </div>
                 </div>
-            </section>
 
-            <!-- Subscription & Contact Form Section -->
-            <section class="action-section card animate-slide-up-4" aria-labelledby="subscribe-heading">
-                <div class="action-grid">
-                    <!-- Newsletter Form Container -->
-                    <div class="newsletter-form-container">
-                        <h2 id="subscribe-heading" class="action-title">Get Early Access &amp; Price Lists</h2>
-                        <p class="action-description">Subscribe to receive an exclusive early look at our upcoming
-                            catalog, price listings, and introductory discounts.</p>
+            </div>
+        </div>
+    </section>
 
-                        <form id="newsletter-form" class="premium-form" novalidate>
-                            <div class="input-group">
-                                <input type="email" id="subscriber-email" name="email" required placeholder=" "
-                                    class="premium-input">
-                                <label for="subscriber-email" class="premium-label">Email Address</label>
-                                <span class="input-glow"></span>
-                            </div>
-                            <button type="submit" class="premium-btn" id="subscribe-btn">
-                                <span class="btn-text">Notify Me</span>
-                                <span class="btn-loader"></span>
-                                <svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </button>
-                        </form>
-                        <p class="privacy-note">We value your privacy. No spam, unsubscribe at any time.</p>
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-pretitle">CORE OFFERINGS</span>
+                <h2 class="section-main-title">Professional Heavy Equipment Services</h2>
+                <p class="section-subtitle-text">Empowering Nigerian industries and civil contractors with end-to-end machinery solutions.</p>
+            </div>
 
-                        <!-- Premium Success Message Modal/Box -->
-                        <div id="newsletter-success" class="form-feedback success-feedback hidden">
-                            <div class="feedback-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="3" class="checkmark">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                            </div>
-                            <h3>You're on the list!</h3>
-                            <p>Thank you for subscribing. We will send the price catalog directly to <strong
-                                    id="success-email-display">your email</strong> as soon as it goes live.</p>
-                        </div>
-                    </div>
-
-                    <!-- Contact Inquiry Form Container -->
-                    <div class="contact-form-container">
-                        <h2 class="action-title">Quick Inquiry</h2>
-                        <p class="action-description">Need immediate info? Send a quick query and our sales
-                            representatives will contact you within 24 hours.</p>
-
-                        <form id="contact-form" class="premium-form" novalidate>
-                            <div class="input-group">
-                                <input type="text" id="contact-name" name="name" required placeholder=" "
-                                    class="premium-input">
-                                <label for="contact-name" class="premium-label">Full Name</label>
-                                <span class="input-glow"></span>
-                            </div>
-                            <div class="input-group">
-                                <input type="email" id="contact-email" name="email" required placeholder=" "
-                                    class="premium-input">
-                                <label for="contact-email" class="premium-label">Email Address</label>
-                                <span class="input-glow"></span>
-                            </div>
-                            <div class="input-group">
-                                <textarea id="contact-message" name="message" required placeholder=" "
-                                    class="premium-input premium-textarea" rows="2"></textarea>
-                                <label for="contact-message" class="premium-label">Message / Equipment Interest</label>
-                                <span class="input-glow"></span>
-                            </div>
-                            <button type="submit" class="premium-btn secondary-btn" id="contact-btn">
-                                <span class="btn-text">Send Message</span>
-                                <span class="btn-loader"></span>
-                            </button>
-                        </form>
-
-                        <!-- Contact Success Message -->
-                        <div id="contact-success" class="form-feedback success-feedback hidden">
-                            <div class="feedback-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="3" class="checkmark">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                            </div>
-                            <h3>Inquiry Sent!</h3>
-                            <p>Your message was sent successfully. One of our specialists will get back to you shortly.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Footer / Contact Info -->
-        <footer class="app-footer animate-fade-in-slow">
-            <div class="footer-grid">
-                <div class="footer-contact">
-                    <h4>Direct Connection</h4>
-                    <p class="contact-link">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" class="footer-icon">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                            </path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                            <line x1="15" y1="3" x2="15" y2="21"></line>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="3" y1="15" x2="21" y2="15"></line>
                         </svg>
-                        <a href="mailto:">coming soon</a>
-                    </p>
-                    <p class="contact-link">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" class="footer-icon">
-                            <path
-                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                            </path>
-                        </svg>
-                        <a href="tel:+2348079419158">0807-941-9158</a>
-                    </p>
+                    </div>
+                    <h3>Heavy-Equipment Rentals</h3>
+                    <p>Flexible short-term and long-term rental configurations for Caterpillar excavators, motor graders, dozers, and rollers. Tailored contracts to match project milestones.</p>
+                    <ul class="service-features">
+                        <li>Daily and monthly packages</li>
+                        <li>Experienced operators available</li>
+                        <li>Wet/Dry lease options</li>
+                    </ul>
                 </div>
-                <div class="footer-brand">
-                    <p>&copy; 2026 Starlite Prime Equipment. All rights reserved.</p>
-                    <p class="subtext">Delivering Efficiency At Its Prime.</p>
+
+                <!-- Service 2 -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <h3>Equipment Sales</h3>
+                    <p>Acquire clean, certified pre-owned, and brand new heavy-duty machinery. We handle testing, documentation, and handover with complete technical transparency.</p>
+                    <ul class="service-features">
+                        <li>Importation and brokerage</li>
+                        <li>Rigorous mechanical testing</li>
+                        <li>Flexible payment structures</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Project Solutions</h3>
+                    <p>Comprehensive fleet management, site planning consulting, and machinery operations strategy for civil developers, state councils, and commercial contractors.</p>
+                    <ul class="service-features">
+                        <li>Excavation strategy planning</li>
+                        <li>Fleet dispatch coordination</li>
+                        <li>Uptime guarantee consultancy</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <h3>Service &amp; Maintenance</h3>
+                    <p>High-quality engineering solutions for heavy machinery. Specialized Caterpillar diagnostics, hydraulic adjustments, engine rebuilding, and crawler track repairs.</p>
+                    <ul class="service-features">
+                        <li>Emergency field response teams</li>
+                        <li>Preventative service scheduling</li>
+                        <li>Oil analysis &amp; component rebuilds</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <svg style="display:none"></svg> <!-- placeholder for layout symmetry -->
+
+                <!-- Service 5 actual -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <h3>Equipment Deployment</h3>
+                    <p>Lowbed logistics and transportation of caterpillars. We coordinate complete transport planning and legal clearances to deliver machines securely to site coordinates.</p>
+                    <ul class="service-features">
+                        <li>Heavy lowbed trailers</li>
+                        <li>Safe loading &amp; securement</li>
+                        <li>Lagos city and interstate routes</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-block">
+                    <div class="service-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>Spare Parts Sales</h3>
+                    <p>Minimize site downtime with genuine replacement parts. Direct stockist of high-wear Caterpillar spares, seal kits, ground engaging tools, filters, and hoses.</p>
+                    <ul class="service-features">
+                        <li>Caterpillar aftermarket &amp; OEM</li>
+                        <li>Fast part sourcing services</li>
+                        <li>Ajah parts warehouse pickup</li>
+                    </ul>
                 </div>
             </div>
-        </footer>
-    </div>
+        </div>
+    </section>
 
-    <!-- JavaScript Application File -->
+    <!-- Equipment Fleet & Price List Section -->
+    <section id="catalog" class="catalog-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-pretitle">EQUIPMENT FLEET</span>
+                <h2 class="section-main-title">Interactive Price List &amp; Fleet Catalog</h2>
+                <p class="section-subtitle-text">Browse our fleet of earthmovers and caterpillars with indicative rental price guides.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="catalog-filter-tabs">
+                <button class="filter-tab-btn active" data-category="all">All Fleet</button>
+                <button class="filter-tab-btn" data-category="excavators">Excavators</button>
+                <button class="filter-tab-btn" data-category="dozers">Dozer/Bulldozers</button>
+                <button class="filter-tab-btn" data-category="loaders">Wheel Loaders</button>
+                <button class="filter-tab-btn" data-category="graders">Motor Graders</button>
+                <button class="filter-tab-btn" data-category="trucks">Dump Trucks</button>
+            </div>
+
+            <!-- Fleet Grid -->
+            <div class="fleet-grid" id="fleet-grid-container">
+                
+                <!-- Card 1: Excavator -->
+                <div class="fleet-card" data-category="excavators">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="18" r="3"></circle>
+                                <path d="M3 14h18M6 14l2-4h8l2 4M12 10V6l5-2"></path>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent/Sales</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Caterpillar 320D L Track Excavator</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Operating Weight:</span> <strong>21,500 kg</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Cat C6.4 ACERT</strong></div>
+                            <div class="spec-inline"><span>Bucket Capacity:</span> <strong>1.2 m³</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦180,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="180000" data-name="Caterpillar 320D Excavator">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Dozer -->
+                <div class="fleet-card" data-category="dozers">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <rect x="3" y="10" width="18" height="8" rx="1"></rect>
+                                <line x1="7" y1="18" x2="17" y2="18"></line>
+                                <path d="M5 10V5h14v5M3 13H1"></path>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent/Sales</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Caterpillar D6R Bulldozer</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Operating Weight:</span> <strong>18,900 kg</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Cat C9 ACERT</strong></div>
+                            <div class="spec-inline"><span>Blade Capacity:</span> <strong>5.6 m³</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦220,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="220000" data-name="Caterpillar D6R Bulldozer">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Wheel Loader -->
+                <div class="fleet-card" data-category="loaders">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <circle cx="7" cy="17" r="3"></circle>
+                                <circle cx="17" cy="17" r="3"></circle>
+                                <path d="M4 14h16l-3-6H7L4 14z"></path>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Caterpillar 966H Wheel Loader</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Operating Weight:</span> <strong>23,700 kg</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Cat C11 ACERT</strong></div>
+                            <div class="spec-inline"><span>Bucket Capacity:</span> <strong>4.2 m³</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦160,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="160000" data-name="Caterpillar 966H Wheel Loader">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Motor Grader -->
+                <div class="fleet-card" data-category="graders">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <circle cx="5" cy="17" r="2"></circle>
+                                <circle cx="12" cy="17" r="2"></circle>
+                                <circle cx="19" cy="17" r="2"></circle>
+                                <path d="M5 15h14v-4l-3-4H8L5 15z"></path>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent/Sales</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Caterpillar 140K Motor Grader</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Operating Weight:</span> <strong>17,510 kg</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Cat C7 ACERT</strong></div>
+                            <div class="spec-inline"><span>Blade Width:</span> <strong>3.7 m (12 ft)</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦190,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="190000" data-name="Caterpillar 140K Motor Grader">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Compact Excavator -->
+                <div class="fleet-card" data-category="excavators">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <circle cx="8" cy="18" r="2"></circle>
+                                <circle cx="16" cy="18" r="2"></circle>
+                                <path d="M4 14h16V10H4v4zM10 10V6h4l2 4"></path>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Caterpillar 308D Midi Excavator</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Operating Weight:</span> <strong>8,400 kg</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Cat 3.3 DIT</strong></div>
+                            <div class="spec-inline"><span>Bucket Capacity:</span> <strong>0.3 m³</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦110,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="110000" data-name="Caterpillar 308D Excavator">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Dump Truck -->
+                <div class="fleet-card" data-category="trucks">
+                    <div class="fleet-card-visual">
+                        <div class="fleet-placeholder-img">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="svg-machinery">
+                                <rect x="2" y="10" width="12" height="7" rx="1"></rect>
+                                <rect x="14" y="6" width="8" height="11" rx="1"></rect>
+                                <circle cx="6" cy="17" r="2"></circle>
+                                <circle cx="18" cy="17" r="2"></circle>
+                            </svg>
+                        </div>
+                        <span class="fleet-tag">Available for Rent/Sales</span>
+                    </div>
+                    <div class="fleet-card-info">
+                        <h3>Mack Vision Heavy Dump Truck</h3>
+                        <div class="fleet-specs-list">
+                            <div class="spec-inline"><span>Payload Capacity:</span> <strong>20 Metric Tons</strong></div>
+                            <div class="spec-inline"><span>Engine:</span> <strong>Mack MP8 440HP</strong></div>
+                            <div class="spec-inline"><span>Axle Drive:</span> <strong>6 x 4 Tipper</strong></div>
+                        </div>
+                        <div class="fleet-card-footer">
+                            <div class="fleet-price">
+                                <span class="price-label">Rental Daily Rate</span>
+                                <span class="price-amount">₦130,000 <small>/ Day</small></span>
+                            </div>
+                            <a href="#calculator" class="btn btn-secondary btn-sm select-calc-btn" data-rate="130000" data-name="Mack Dump Truck (20T)">Estimate Rent</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fleet-catalog-note">
+                <p>Note: Prices represent wet lease parameters (including experienced operators) and vary depending on contract duration and Lagos work zones. <a href="#contact" class="link-blue">Contact our Ajah Office</a> for custom project solutions and machinery sales brokerage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator Estimator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="section-container">
+            <div class="calculator-grid">
+                
+                <div class="calc-text-pane">
+                    <span class="section-pretitle">BUDGET ESTIMATOR</span>
+                    <h2 class="section-main-title">Calculate Rental Costs Instantly</h2>
+                    <p>Provide your estimated project parameters below. Our interactive calculator computes realistic rates based on daily prices, volume duration discounts, and optional lowbed transportation logistics.</p>
+                    
+                    <div class="calculator-features-list">
+                        <div class="calc-feat-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Volume Discount: <strong>5% off</strong> (10-29 days) | <strong>12% off</strong> (30+ days)</span>
+                        </div>
+                        <div class="calc-feat-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Includes Operator Fees &amp; preventative field care</span>
+                        </div>
+                        <div class="calc-feat-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Logistics transportation quoted for Lagos zones (Ajah, Lekki, Berger, Mainland)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-interactive-box">
+                    <form id="rental-calculator-form">
+                        <div class="form-group-row">
+                            <label for="calc-equipment-select" class="calc-label">Select Machinery</label>
+                            <select id="calc-equipment-select" class="calc-select">
+                                <option value="180000" data-fullname="Caterpillar 320D Excavator">Caterpillar 320D Excavator — ₦180,000 / Day</option>
+                                <option value="220000" data-fullname="Caterpillar D6R Bulldozer">Caterpillar D6R Bulldozer — ₦220,000 / Day</option>
+                                <option value="160000" data-fullname="Caterpillar 966H Wheel Loader">Caterpillar 966H Wheel Loader — ₦160,000 / Day</option>
+                                <option value="190000" data-fullname="Caterpillar 140K Motor Grader">Caterpillar 140K Motor Grader — ₦190,000 / Day</option>
+                                <option value="110000" data-fullname="Caterpillar 308D Excavator">Caterpillar 308D Excavator — ₦110,000 / Day</option>
+                                <option value="130000" data-fullname="Mack Dump Truck (20T)">Mack Dump Truck (20T) — ₦130,000 / Day</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group-row">
+                            <div class="calc-label-row">
+                                <label for="calc-days-slider" class="calc-label">Rental Duration</label>
+                                <span class="calc-badge" id="days-display-val">10 Days</span>
+                            </div>
+                            <input type="range" id="calc-days-slider" min="1" max="90" value="10" class="calc-slider">
+                        </div>
+
+                        <div class="form-group-row checkbox-row">
+                            <input type="checkbox" id="calc-logistics-check" class="calc-checkbox" checked>
+                            <label for="calc-logistics-check" class="calc-checkbox-label">
+                                <strong>Include Caterpillar Transportation</strong>
+                                <span class="checkbox-subtext">Requires lowbed mobilization to Ajah yard or project location (+ ₦120,000 flat)</span>
+                            </label>
+                        </div>
+
+                        <div class="calc-invoice-sheet">
+                            <div class="invoice-row">
+                                <span>Base Rental Estimate:</span>
+                                <span id="val-base-estimate">₦1,800,000</span>
+                            </div>
+                            <div class="invoice-row">
+                                <span>Logistics / Transport:</span>
+                                <span id="val-logistics-estimate">₦120,000</span>
+                            </div>
+                            <div class="invoice-row discount-row">
+                                <span>Duration Discount (<span id="val-discount-percentage">5%</span>):</span>
+                                <span id="val-discount-amount">-₦90,000</span>
+                            </div>
+                            <hr class="invoice-divider">
+                            <div class="invoice-row total-row">
+                                <span>Estimated Total:</span>
+                                <span id="val-total-estimate">₦1,830,000</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary w-full" id="calc-invoice-cta">Apply for Official Quote</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Request a Quote & Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="contact-grid">
+                
+                <div class="contact-information-pane">
+                    <span class="section-pretitle">GET IN TOUCH</span>
+                    <h2 class="section-main-title">Let's Discuss Your Project Operations</h2>
+                    <p class="contact-lead-desc">Reach our sales representatives directly or submit our operational inquiry form. We provide prompt site deployments in Ajah, Lekki, and nationwide.</p>
+                    
+                    <div class="contact-details-list">
+                        <!-- Direct Phone connection -->
+                        <div class="contact-detail-card">
+                            <div class="detail-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="detail-info">
+                                <h5>Direct Call/WhatsApp</h5>
+                                <p><a href="tel:+2348039673140" class="link-dark">+234 803 967 3140</a></p>
+                                <p><a href="tel:+2348079419158" class="link-dark">+234 807 941 9158</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Address connection -->
+                        <div class="contact-detail-card">
+                            <div class="detail-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="detail-info">
+                                <h5>Operational Base Address</h5>
+                                <p>Palavar Yard, Berger, Ajah, Lagos State, Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Email connection -->
+                        <div class="contact-detail-card">
+                            <div class="detail-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-inline-icon">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="detail-info">
+                                <h5>Electronic Mail</h5>
+                                <p><a href="mailto:info@starliteprime.com" class="link-dark">info@starliteprime.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-pane">
+                    <h3 class="pane-title">Request Official Quote</h3>
+                    <p class="pane-desc">Send project details to get a vetted invoice. All quotes are valid for 15 days.</p>
+                    
+                    <form id="quote-request-form" class="quote-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="quote-name" name="name" required placeholder=" " class="form-input">
+                                <label for="quote-name" class="form-label">Full Name</label>
+                                <span class="focus-bar"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="quote-email" name="email" required placeholder=" " class="form-input">
+                                <label for="quote-email" class="form-label">Email Address</label>
+                                <span class="focus-bar"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="tel" id="quote-phone" name="phone" required placeholder=" " class="form-input">
+                                <label for="quote-phone" class="form-label">Phone Number</label>
+                                <span class="focus-bar"></span>
+                            </div>
+                            <div class="form-group">
+                                <select id="quote-service" name="service" class="form-input form-select">
+                                    <option value="rentals">Heavy Equipment Rentals</option>
+                                    <option value="sales">Equipment Sales</option>
+                                    <option value="deployment">Equipment Deployment / Transport</option>
+                                    <option value="maintenance">Service &amp; Maintenance</option>
+                                    <option value="project-solutions">Project Solutions / Fleet Management</option>
+                                    <option value="spare-parts">Spare Parts Purchase</option>
+                                </select>
+                                <label for="quote-service" class="form-label label-fixed">Required Service</label>
+                                <span class="focus-bar"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="quote-location" name="location" placeholder=" " class="form-input">
+                            <label for="quote-location" class="form-label">Project Site Address / Location</label>
+                            <span class="focus-bar"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="quote-message" name="message" required placeholder=" " class="form-input form-textarea" rows="4"></textarea>
+                            <label for="quote-message" class="form-label">Machinery Requirements &amp; Project Timeline</label>
+                            <span class="focus-bar"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="quote-submit-btn">
+                            <span class="btn-text">Submit Request</span>
+                            <span class="btn-spinner"></span>
+                        </button>
+                    </form>
+
+                    <!-- Success Feedback Modal -->
+                    <div id="quote-success-modal" class="quote-feedback-card hidden">
+                        <div class="success-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="svg-inline-icon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Request Vetted Successfully</h3>
+                        <p>Thank you. Your inquiry has been logged. Our pricing analyst at Berger, Ajah office will review the logistics requirements and send an official invoice proposal to <strong id="success-email">your email</strong> within 12 hours.</p>
+                        <button type="button" class="btn btn-secondary btn-sm" id="reset-quote-form-btn">New Request</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand-section">
+                <div class="footer-logo">
+                    <img src="./WhatsApp_Image_2026-07-03_at_12.46.29_AM-removebg-preview.png" alt="Starlite Logo" class="footer-brand-logo">
+                    <span>Starlite Prime Ltd</span>
+                </div>
+                <p class="footer-tagline">...Delivering Efficiency At It's Prime</p>
+                <p class="footer-reg">Registered Corporate Entity of Nigeria (RC Number)</p>
+            </div>
+            
+            <div class="footer-links-section">
+                <h4>Navigation</h4>
+                <div class="footer-links-grid">
+                    <a href="#home">Home</a>
+                    <a href="#about">About Company</a>
+                    <a href="#services">Our Offerings</a>
+                    <a href="#catalog">Fleet &amp; Prices</a>
+                    <a href="#calculator">Rental Estimator</a>
+                    <a href="#contact">Contact Form</a>
+                </div>
+            </div>
+
+            <div class="footer-copyright-section">
+                <p>&copy; 2026 Starlite Prime Equipment Ltd. All Rights Reserved.</p>
+                <p class="designer-credit">Palavar Yard, Berger, Ajah, Lagos State.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cost Confetti Background Canvas (used for success animations) -->
+    <canvas id="calculator-confetti" class="hidden-canvas"></canvas>
+
+    <!-- JavaScript Application -->
     <script src="app.js"></script>
 </body>
-
 </html>
