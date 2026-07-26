@@ -117,39 +117,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function calculateCost() {
-        const dailyRate = parseInt(calcSelect.value);
+        const selectedValue = calcSelect.value;
+        const isUnpriced = selectedValue.startsWith('0');
+        const dailyRate = isUnpriced ? 0 : parseInt(selectedValue);
         const days = parseInt(daysSlider.value);
         const includeLogistics = logisticsCheck.checked;
         
         // Update days counter badge
         daysDisplay.textContent = days === 1 ? '1 Day' : `${days} Days`;
         
-        // Base Cost
-        const baseCost = dailyRate * days;
-        
         // Logistics flat rate: ₦120,000 per mobilization
         const logisticsCost = includeLogistics ? 120000 : 0;
-        
-        // Volume Discount Percent
-        let discountPercent = 0;
-        if (days >= 30) {
-            discountPercent = 12; // 12% off for long term (monthly+)
-        } else if (days >= 10) {
-            discountPercent = 5;  // 5% off for medium term (10-29 days)
+
+        if (isUnpriced) {
+            // Render Price on Request formatting
+            outBase.textContent = "Price on Request";
+            outLogistics.textContent = includeLogistics ? nairaFormatter.format(logisticsCost) : '₦0';
+            outDiscountPercent.textContent = "N/A";
+            outDiscountAmount.textContent = "N/A";
+            outTotal.textContent = "Price on Request";
+        } else {
+            // Base Cost
+            const baseCost = dailyRate * days;
+            
+            // Volume Discount Percent
+            let discountPercent = 0;
+            if (days >= 30) {
+                discountPercent = 12; // 12% off for long term (monthly+)
+            } else if (days >= 10) {
+                discountPercent = 5;  // 5% off for medium term (10-29 days)
+            }
+            
+            // Calculate Discount
+            const discountAmount = Math.round(baseCost * (discountPercent / 100));
+            
+            // Total Estimated Cost
+            const totalCost = baseCost + logisticsCost - discountAmount;
+            
+            // Render Output values formatted as Naira ₦
+            outBase.textContent = nairaFormatter.format(baseCost);
+            outLogistics.textContent = nairaFormatter.format(logisticsCost);
+            outDiscountPercent.textContent = `${discountPercent}%`;
+            outDiscountAmount.textContent = discountPercent > 0 ? `-${nairaFormatter.format(discountAmount)}` : '₦0';
+            outTotal.textContent = nairaFormatter.format(totalCost);
         }
-        
-        // Calculate Discount
-        const discountAmount = Math.round(baseCost * (discountPercent / 100));
-        
-        // Total Estimated Cost
-        const totalCost = baseCost + logisticsCost - discountAmount;
-        
-        // Render Output values formatted as Naira ₦
-        outBase.textContent = nairaFormatter.format(baseCost);
-        outLogistics.textContent = nairaFormatter.format(logisticsCost);
-        outDiscountPercent.textContent = `${discountPercent}%`;
-        outDiscountAmount.textContent = discountPercent > 0 ? `-${nairaFormatter.format(discountAmount)}` : '₦0';
-        outTotal.textContent = nairaFormatter.format(totalCost);
     }
     
     // Calculate on interactions
@@ -199,7 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteServiceSelect.value = 'rentals';
         
         // Generate prefilled summary message
-        quoteMessageArea.value = `Requesting official quote for:\n- Equipment: ${machineName}\n- Duration: ${days} days\n- Logistics Transport: ${includeLogistics}\n- Indicative Budget: ${totalCostText}\n\nPlease prepare a formal invoice proposal with Lagos transport clearance.`;
+        if (totalCostText === "Price on Request") {
+            quoteMessageArea.value = `Requesting official quote for:\n- Equipment: ${machineName}\n- Duration: ${days} days\n- Logistics Transport: ${includeLogistics}\n\nPlease prepare a formal price quote and invoice proposal with Lagos transport clearance.`;
+        } else {
+            quoteMessageArea.value = `Requesting official quote for:\n- Equipment: ${machineName}\n- Duration: ${days} days\n- Logistics Transport: ${includeLogistics}\n- Indicative Budget: ${totalCostText}\n\nPlease prepare a formal invoice proposal with Lagos transport clearance.`;
+        }
         
         // Scroll to form
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
@@ -356,23 +371,78 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteSubmitBtn.classList.add('btn-submitting');
         quoteSubmitBtn.disabled = true;
         
-        // Mock API call to simulate Ajah backend dispatch
-        setTimeout(() => {
+        // Prepare data for submission
+        const formData = {
+            access_key: 'YOUR_WEB3FORMS_ACCESS_KEY_HERE', // Get free key from web3forms.com
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: phoneInput.value.trim(),
+            service: quoteServiceSelect.options[quoteServiceSelect.selectedIndex].text,
+            location: document.getElementById('quote-location').value.trim() || 'Not specified',
+            message: messageArea.value.trim(),
+            subject: `Starlite Prime Quote Request - ${nameInput.value.trim()}`
+        };
+
+        // If access key is placeholder, simulate submission; otherwise, send live API request
+        if (formData.access_key === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE' || formData.access_key === '') {
+            setTimeout(() => {
+                showSuccessState(emailInput.value.trim());
+            }, 1200);
+        } else {
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status === 200) {
+                    showSuccessState(emailInput.value.trim());
+                } else {
+                    alert("Error: " + (json.message || "Failed to submit request. Please try again."));
+                    quoteSubmitBtn.classList.remove('btn-submitting');
+                    quoteSubmitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                alert("Network error: Could not reach the email server. Please try again.");
+                quoteSubmitBtn.classList.remove('btn-submitting');
+                quoteSubmitBtn.disabled = false;
+            });
+        }
+
+        function showSuccessState(emailAddress) {
             quoteSubmitBtn.classList.remove('btn-submitting');
             quoteSubmitBtn.disabled = false;
+            
+            // Build WhatsApp details link
+            const waNumber = "2348039673140";
+            const waText = `Hello Starlite Prime! I just requested a quote on your website:
+- Name: ${formData.name}
+- Phone: ${formData.phone}
+- Service: ${formData.service}
+- Location: ${formData.location}
+- Details: ${formData.message}
+
+Please review my request. Thanks!`;
+            
+            document.getElementById('whatsapp-quote-btn').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
             
             // Transition form out
             quoteForm.style.opacity = '0';
             setTimeout(() => {
                 quoteForm.classList.add('hidden');
-                successEmailSpan.textContent = emailInput.value.trim();
+                successEmailSpan.textContent = emailAddress;
                 quoteSuccess.classList.remove('hidden');
                 
                 // Trigger celebratory confetti burst from bottom center
                 createConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.85);
             }, 300);
-            
-        }, 1500);
+        }
     });
 
     // Reset Form button action
