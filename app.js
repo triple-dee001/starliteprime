@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
             quoteSubmitBtn.disabled = false;
             
             // Build WhatsApp details link
-            const waNumber = "2348039673140";
+            const waNumber = "2348079419158";
             const waText = `Hello Starlite Prime! I just requested a quote on your website:
 - Name: ${formData.name}
 - Phone: ${formData.phone}
