@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Prepare data for submission
         const formData = {
-            access_key: 'YOUR_WEB3FORMS_ACCESS_KEY_HERE', // Get free key from web3forms.com
+            access_key: '3b56a74b-44f6-4e6f-b26f-8c35211f23b3',
             name: nameInput.value.trim(),
             email: emailInput.value.trim(),
             phone: phoneInput.value.trim(),
