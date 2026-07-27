@@ -371,62 +371,44 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteSubmitBtn.classList.add('btn-submitting');
         quoteSubmitBtn.disabled = true;
         
-        // Prepare data for submission
-        const formData = {
-            access_key: '3b56a74b-44f6-4e6f-b26f-8c35211f23b3',
-            name: nameInput.value.trim(),
-            email: emailInput.value.trim(),
-            phone: phoneInput.value.trim(),
-            service: quoteServiceSelect.options[quoteServiceSelect.selectedIndex].text,
-            location: document.getElementById('quote-location').value.trim() || 'Not specified',
-            message: messageArea.value.trim(),
-            subject: `Starlite Prime Quote Request - ${nameInput.value.trim()}`
-        };
+        // Prepare FormData for submission (this is standard and prevents CORS issues)
+        const formData = new FormData(quoteForm);
+        formData.append('access_key', '3b56a74b-44f6-4e6f-b26f-8c35211f23b3');
+        formData.append('subject', `Starlite Prime Quote Request - ${nameInput.value.trim()}`);
 
-        // If access key is placeholder, simulate submission; otherwise, send live API request
-        if (formData.access_key === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE' || formData.access_key === '') {
-            setTimeout(() => {
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+        })
+        .then(async (response) => {
+            let json = await response.json();
+            if (response.ok) {
                 showSuccessState(emailInput.value.trim());
-            }, 1200);
-        } else {
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            })
-            .then(async (response) => {
-                let json = await response.json();
-                if (response.status === 200) {
-                    showSuccessState(emailInput.value.trim());
-                } else {
-                    alert("Error: " + (json.message || "Failed to submit request. Please try again."));
-                    quoteSubmitBtn.classList.remove('btn-submitting');
-                    quoteSubmitBtn.disabled = false;
-                }
-            })
-            .catch(error => {
-                console.error(error);
-                alert("Network error: Could not reach the email server. Please try again.");
+            } else {
+                alert("Error: " + (json.message || "Failed to submit request. Please try again."));
                 quoteSubmitBtn.classList.remove('btn-submitting');
                 quoteSubmitBtn.disabled = false;
-            });
-        }
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            alert("Network error: Could not reach the email server. Please try again.");
+            quoteSubmitBtn.classList.remove('btn-submitting');
+            quoteSubmitBtn.disabled = false;
+        });
 
         function showSuccessState(emailAddress) {
             quoteSubmitBtn.classList.remove('btn-submitting');
             quoteSubmitBtn.disabled = false;
             
-            // Build WhatsApp details link
+            // Build WhatsApp details link pulling values directly from elements
             const waNumber = "2348079419158";
             const waText = `Hello Starlite Prime! I just requested a quote on your website:
-- Name: ${formData.name}
-- Phone: ${formData.phone}
-- Service: ${formData.service}
-- Location: ${formData.location}
-- Details: ${formData.message}
+- Name: ${nameInput.value.trim()}
+- Phone: ${phoneInput.value.trim()}
+- Service: ${quoteServiceSelect.options[quoteServiceSelect.selectedIndex].text}
+- Location: ${document.getElementById('quote-location').value.trim() || 'Not specified'}
+- Details: ${messageArea.value.trim()}
 
 Please review my request. Thanks!`;
             
